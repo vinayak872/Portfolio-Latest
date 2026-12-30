@@ -65,7 +65,7 @@ export function About() {
   )
 }
 
-export function Switcher({ label, options, selected, change }) {
+function Switcher({ label, options, selected, change }) {
   return (
     <div role="group" aria-label={label} className="switcher glass">
       {options.map((name, i) => (

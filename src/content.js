@@ -27,26 +27,6 @@ export const zones = [
 
 export const projects = [
   {
-    id: 'pipeline',
-    title: 'Pipeline Visualizer',
-    fullTitle: 'DevOps Pipeline Visualizer',
-    summary: 'Live GitHub Actions runs and failure alerts across repositories.',
-    detail:
-      'I built a dashboard that pulls CI/CD runs from the GitHub Actions API and streams updates over WebSockets. Teams can follow builds across repositories, get failure notifications and compare trends over time.',
-    stack: [
-      'React',
-      'Node.js',
-      'PostgreSQL',
-      'WebSocket',
-      'Chart.js',
-      'Docker',
-      'GitHub Actions',
-      'AWS',
-    ],
-    repo: 'DevOps-Pipeline-Visualizer',
-    color: '#66dfff',
-  },
-  {
     id: 'chat',
     title: 'Real-Time Chat',
     fullTitle: 'Real-Time Chat Application',
@@ -68,28 +48,6 @@ export const projects = [
     color: '#ad8aff',
   },
   {
-    id: 'alpha',
-    title: 'AlphaTrack',
-    fullTitle: 'AlphaTrack — Stock Dashboard',
-    summary: 'A real-time market dashboard covering 100+ stock tickers.',
-    detail:
-      'I built a Django pipeline that pulls market data for over 100 tickers from yfinance. The dashboard uses charts to show price movements and role-based access to protect portfolio data. I deployed it on AWS EC2 and S3.',
-    stack: [
-      'Django',
-      'Python',
-      'yfinance',
-      'PostgreSQL',
-      'JWT/RBAC',
-      'Chart.js',
-      'Docker',
-      'AWS EC2',
-      'S3',
-      'GitHub Actions',
-    ],
-    repo: 'stock-analysis-dashboard',
-    color: '#ffad91',
-  },
-  {
     id: 'sql',
     title: 'ClarifySQL',
     summary: 'A text-to-SQL assistant that asks follow-up questions.',
@@ -108,17 +66,6 @@ export const projects = [
     stack: ['MongoDB', 'Express', 'React', 'Node.js'],
     repo: 'CAMPUSFIND',
     color: '#ff9db3',
-  },
-  {
-    id: 'gitops',
-    title: 'CLOUD-05',
-    fullTitle: 'CLOUD-05 — GitOps CI/CD',
-    summary: 'Progressive delivery with automated rollback for unhealthy releases.',
-    detail:
-      'For my final-year capstone, a teammate and I are building a GitOps pipeline that rolls out releases gradually. It monitors application health during deployment and can roll back a failing version.',
-    stack: ['GitOps', 'CI/CD', 'Kubernetes', 'Docker'],
-    repo: 'CAPSTONE-FINAL',
-    color: '#a3ebcf',
   },
 ]
 

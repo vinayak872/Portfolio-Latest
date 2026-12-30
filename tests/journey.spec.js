@@ -34,6 +34,14 @@ async function checkProject(page, project) {
   await expect(dialog).toHaveCount(0)
 }
 
+async function checkMainProjects(page) {
+  const cards = page.locator('.projects .card')
+  await expect(cards).toHaveCount(3)
+  await expect(cards).toContainText(['Real-Time Chat', 'ClarifySQL', 'CampusFind'])
+  await expect(page.locator('.projects .switcher')).toHaveCount(0)
+  for (const project of projects) await checkProject(page, project)
+}
+
 test('WebGL, pointer response, scroll, project dialogs and contact links', async ({ page }) => {
   const errors = await visit(page)
   await expect(page.locator('canvas')).toBeVisible()
@@ -61,10 +69,7 @@ test('WebGL, pointer response, scroll, project dialogs and contact links', async
   await page.getByLabel('Play animation').click()
   await page.getByRole('link', { name: 'My projects' }).click()
   await checkPanel(page, 'projects')
-  await expect(page.locator('.portal .card')).toHaveCount(3)
-  for (const project of projects.slice(0, 3)) await checkProject(page, project)
-  await page.getByRole('button', { name: 'More projects' }).click()
-  for (const project of projects.slice(3)) await checkProject(page, project)
+  await checkMainProjects(page)
   for (const section of ['certifications', 'skills', 'education', 'contact']) {
     await page.getByRole('link', { name: 'Next section' }).click()
     await checkPanel(page, section)
@@ -85,7 +90,7 @@ test('mobile menu, deep link and reduced motion', async ({ page }) => {
   await page.getByLabel('Toggle menu').click()
   await page.getByRole('link', { name: 'Projects', exact: true }).click()
   await checkPanel(page, 'projects')
-  await checkProject(page, projects[1])
+  await checkMainProjects(page)
   await page.getByText('Let’s talk').click()
   await checkPanel(page, 'contact')
   expect(errors).toEqual([])

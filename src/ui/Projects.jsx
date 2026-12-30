@@ -16,36 +16,6 @@ function Artwork({ id }) {
       <g stroke={'url(#' + id + ')'} strokeWidth="1.2">
         {Array.from({ length: 32 }, (_, i) => {
           const t = i / 31
-          if (id === 'alpha')
-            return (
-              <path
-                key={i}
-                d={`M0 ${165 + i} L78 ${112 - i} L133 ${135 - i * 0.35} L211 ${68 + i} L260 ${99 + i * 0.3} L360 ${10 + i * 2}`}
-              />
-            )
-          if (id === 'pipeline')
-            return (
-              <rect
-                key={i}
-                x={108 + t * 62}
-                y={33 + t * 28}
-                width="82"
-                height="104"
-                rx="14"
-                transform={`rotate(${30 - 60 * t} 180 100)`}
-              />
-            )
-          if (id === 'gitops')
-            return (
-              <ellipse
-                key={i}
-                cx="180"
-                cy="100"
-                rx="89"
-                ry="35"
-                transform={`rotate(${t * 180} 180 100)`}
-              />
-            )
           if (id === 'sql')
             return (
               <ellipse

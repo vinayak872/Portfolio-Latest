@@ -3,7 +3,7 @@ import { AnimatePresence, motion, MotionConfig, useTransform } from 'framer-moti
 import { profile, projects, zones } from './content'
 import { useMedia, useJourney } from './useJourney'
 import { Header, Footer, Loader } from './ui/Chrome'
-import { About, Certifications, Education, Resume, Skills, Switcher } from './ui/Profile'
+import { About, Certifications, Education, Resume, Skills } from './ui/Profile'
 import { Arrow, Spark } from './ui/Icons'
 import Contact from './ui/Contact'
 import { ProjectCard, ProjectDialog } from './ui/Projects'
@@ -82,8 +82,6 @@ export default function App() {
   const ready = stage === 100
   const [loading, setLoading] = useState(true)
   const [pause, setPause] = useState(null)
-  const [group, setGroup] = useState(0)
-  const visibleProjects = projects.slice(group * 3, group * 3 + 3)
   const [project, open] = useState(null)
   const portal = useRef()
   const paused = pause ?? reduced
@@ -120,7 +118,7 @@ export default function App() {
               <World
                 {...{ progress, paused, fail, floating, portal, initialized }}
                 ready={rendered}
-                projects={visibleProjects}
+                projects={projects}
                 onOpen={open}
               />
             </Suspense>
@@ -139,16 +137,10 @@ export default function App() {
           <h2>
             Selected <span>projects.</span>
           </h2>
-          <Switcher
-            label="Project groups"
-            options={['AWS deployments', 'More projects']}
-            selected={group}
-            change={setGroup}
-          />
           <div ref={portal} className="portal absolute inset-0" />
           {(compact || fallback || reduced) && (
             <div className="flat-projects">
-              {visibleProjects.map((p) => (
+              {projects.map((p) => (
                 <ProjectCard key={p.id} project={p} onOpen={open} />
               ))}
             </div>
